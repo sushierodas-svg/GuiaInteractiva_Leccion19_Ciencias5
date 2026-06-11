@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Energía - Guía Interactiva Escolaris</title>
+  
+  <!-- Tailwind CSS para el diseño responsivo moderno -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js para la interactividad y simulación 3D real -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lucide Icons para simbología clara y moderna -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Tipografías y Colores de la Identidad Escolaris */
+    :root {
+      --primary-orange: #db6015;
+      --accent-yellow: #f7be00;
+      --dark-blue: #244b5a;
+      --brick-red: #993921;
+      --light-blue: #f0f8ff;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-blue);
+      color: var(--dark-blue);
+      overflow-x: hidden;
+    }
+
+    /* Animaciones de Elementos Flotantes */
+    .floating-energy-orb {
+      animation: float 6s ease-in-out infinite alternate;
+    }
+    .floating-energy-orb-delayed {
+      animation: float-delayed 8s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) scale(1); filter: drop-shadow(0 5px 15px rgba(219, 96, 21, 0.2)); }
+      100% { transform: translateY(-20px) scale(1.05); filter: drop-shadow(0 25px 25px rgba(219, 96, 21, 0.4)); }
+    }
+    @keyframes float-delayed {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(15px) rotate(15deg); }
+    }
+
+    /* Efecto 3D Flipping Card para Palabras Clave */
+    .flip-card {
+      background-color: transparent;
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Diapositivas */
+    .slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Scrollbars elegantes */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--light-blue);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-orange);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 select-none">
+
+  <!-- CONTENEDOR PRINCIPAL DE LA GUÍA (Formato Libro Digital de Canvas) -->
+  <div class="relative w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100 flex flex-col justify-between" style="min-height: 600px; aspect-ratio: 16/10;">
+    
+    <!-- Encabezado de la Guía -->
+    <header class="w-full bg-[#244b5a] text-white px-6 py-4 flex justify-between items-center z-10">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#db6015] p-1.5 rounded-lg text-white floating-energy-orb-delayed">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-[#f7be00]">COLEGIO ESCOLARIS</span>
+          <h1 class="text-sm font-semibold text-slate-200">Ciencias Naturales • 5° de Primaria</h1>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="text-xs bg-slate-700/60 text-[#f7be00] px-3 py-1 rounded-full font-bold">Lección 19: La Energía</span>
+      </div>
+    </header>
+
+    <!-- CUERPO DE LAS DIAPOSITIVAS -->
+    <main class="flex-grow p-4 sm:p-8 relative flex flex-col justify-center items-center overflow-y-auto">
+      
+      <!-- DIAPOSITIVA 1: Portada Motivadora -->
+      <section id="slide-1" class="slide active flex-col items-center justify-center text-center w-full max-w-3xl">
+        <div class="relative w-36 h-36 mb-6 flex items-center justify-center">
+          <!-- Elementos flotantes simulando 3D -->
+          <div class="absolute w-32 h-32 rounded-full bg-gradient-to-tr from-[#db6015] to-[#f7be00] opacity-20 animate-ping"></div>
+          <div class="absolute w-28 h-28 rounded-full bg-gradient-to-br from-[#db6015] to-[#f7be00] flex items-center justify-center shadow-lg floating-energy-orb">
+            <i data-lucide="sun" class="w-16 h-16 text-white animate-spin" style="animation-duration: 25s;"></i>
+          </div>
+        </div>
+        <span class="text-sm font-bold text-[#db6015] uppercase tracking-widest mb-1">¡Bienvenidos Exploradores!</span>
+        <h2 class="text-3xl md:text-5xl font-black text-[#244b5a] leading-tight mb-4">La Energía:<br><span class="text-[#db6015]">El Motor del Universo</span></h2>
+        <p class="text-slate-600 max-w-lg text-base md:text-lg mb-6">
+          ¿Sabías que todo lo que se mueve, brilla, suena o calienta necesita energía? ¡Acompáñanos a descubrir sus increíbles secretos en esta aventura!
+        </p>
+        <div class="flex items-center gap-2 bg-[#f0f8ff] px-4 py-2.5 rounded-full text-sm font-medium text-[#244b5a] shadow-inner border border-blue-50">
+          <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#db6015]"></i>
+          <span>Usa las flechas laterales para comenzar a leer</span>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 2: Objetivos de Aprendizaje -->
+      <section id="slide-2" class="slide flex-col w-full max-w-4xl">
+        <div class="text-center mb-8">
+          <div class="inline-block bg-[#f0f8ff] p-3 rounded-2xl text-[#db6015] mb-2 shadow-sm">
+            <i data-lucide="target" class="w-8 h-8"></i>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a]">Nuestros Objetivos de Aprendizaje</h2>
+          <p class="text-slate-500 text-sm mt-1">Lo que lograremos juntos en esta lección</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <!-- Tarjeta Objetivo 1 -->
+          <div class="bg-gradient-to-b from-white to-[#f0f8ff] p-6 rounded-2xl shadow-md border-t-4 border-[#db6015] transition-transform hover:-translate-y-1">
+            <div class="w-10 h-10 rounded-full bg-[#db6015]/10 text-[#db6015] flex items-center justify-center font-bold mb-4">1</div>
+            <h3 class="font-bold text-[#244b5a] mb-2 text-base">Comprender</h3>
+            <p class="text-sm text-slate-600">Qué es la energía y por qué es fundamental para la vida y el movimiento.</p>
+          </div>
+          <!-- Tarjeta Objetivo 2 -->
+          <div class="bg-gradient-to-b from-white to-[#f0f8ff] p-6 rounded-2xl shadow-md border-t-4 border-[#f7be00] transition-transform hover:-translate-y-1">
+            <div class="w-10 h-10 rounded-full bg-[#f7be00]/10 text-[#244b5a] flex items-center justify-center font-bold mb-4">2</div>
+            <h3 class="font-bold text-[#244b5a] mb-2 text-base">Identificar</h3>
+            <p class="text-sm text-slate-600">Los diferentes tipos de energía que nos rodean y cómo se transforman.</p>
+          </div>
+          <!-- Tarjeta Objetivo 3 -->
+          <div class="bg-gradient-to-b from-white to-[#f0f8ff] p-6 rounded-2xl shadow-md border-t-4 border-[#993921] transition-transform hover:-translate-y-1">
+            <div class="w-10 h-10 rounded-full bg-[#993921]/10 text-[#993921] flex items-center justify-center font-bold mb-4">3</div>
+            <h3 class="font-bold text-[#244b5a] mb-2 text-base">Reconocer</h3>
+            <p class="text-sm text-slate-600">La importancia de las energías limpias y renovables para cuidar nuestro planeta.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 3: Activación de Conocimientos Previos -->
+      <section id="slide-3" class="slide flex-col w-full max-w-3xl text-center">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mb-2">Pensemos como Científicos 🕵️‍♂️</h2>
+        <p class="text-slate-500 mb-8">Haz clic en cada misterio cotidiano para encender tu curiosidad</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left">
+          <!-- Pregunta Interactiva 1 -->
+          <button onclick="revealPriorKnowledge(1)" class="p-5 rounded-2xl bg-[#f0f8ff] border-2 border-dashed border-blue-200 hover:border-[#db6015] transition-all text-left group">
+            <div class="flex items-start gap-4">
+              <span class="text-3xl">📱</span>
+              <div>
+                <h4 class="font-bold text-[#244b5a] group-hover:text-[#db6015] transition-colors">¿Cómo funciona tu pantalla?</h4>
+                <p class="text-xs text-slate-500 mt-1">¿Qué viaja dentro de la tableta para que puedas ver esta lección?</p>
+                <p id="prior-ans-1" class="hidden text-sm text-[#db6015] font-semibold mt-3 pt-2 border-t border-blue-100">¡Muy bien! Es la <strong class="text-[#244b5a]">energía eléctrica</strong> almacenada en la batería, que se transforma en luz para tus ojos.</p>
+              </div>
+            </div>
+          </button>
+
+          <!-- Pregunta Interactiva 2 -->
+          <button onclick="revealPriorKnowledge(2)" class="p-5 rounded-2xl bg-[#f0f8ff] border-2 border-dashed border-blue-200 hover:border-[#db6015] transition-all text-left group">
+            <div class="flex items-start gap-4">
+              <span class="text-3xl">☀️</span>
+              <div>
+                <h4 class="font-bold text-[#244b5a] group-hover:text-[#db6015] transition-colors">¿Por qué calienta el sol?</h4>
+                <p class="text-xs text-slate-500 mt-1">¿De qué forma viaja el calor por millones de kilómetros de espacio vacío?</p>
+                <p id="prior-ans-2" class="hidden text-sm text-[#db6015] font-semibold mt-3 pt-2 border-t border-blue-100">¡Exacto! El sol emite <strong class="text-[#244b5a]">energía lumínica y térmica</strong> en forma de ondas que viajan por el espacio.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 4: Palabras Clave (3D Flipping Cards) -->
+      <section id="slide-4" class="slide flex-col w-full max-w-4xl">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a]">Conceptos Clave de Energía</h2>
+          <p class="text-slate-500 text-sm">¡Toca cada tarjeta para revelar su súper significado científico en 3D!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          <!-- Card 1 -->
+          <div class="flip-card h-64 w-full cursor-pointer" onclick="toggleFlip(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-[#244b5a] to-[#346274] text-white p-6 flex flex-col justify-between items-center shadow-lg border border-slate-700">
+                <div class="mt-8 text-center">
+                  <span class="text-4xl mb-3 block floating-energy-orb">⚡</span>
+                  <h3 class="text-xl font-bold">Energía</h3>
+                </div>
+                <span class="text-xs text-[#f7be00] font-bold tracking-wider">TOCA PARA GIRAR ↺</span>
+              </div>
+              <div class="flip-card-back bg-white border-2 border-[#244b5a] p-6 flex flex-col justify-center items-center shadow-lg text-center">
+                <h3 class="text-lg font-bold text-[#244b5a] mb-2">¿Qué es?</h3>
+                <p class="text-sm text-slate-600">Es la capacidad que tienen los objetos para realizar un trabajo, moverse, cambiar o hacer que otros objetos funcionen.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card h-64 w-full cursor-pointer" onclick="toggleFlip(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-[#db6015] to-[#f47c36] text-white p-6 flex flex-col justify-between items-center shadow-lg border border-orange-400">
+                <div class="mt-8 text-center">
+                  <span class="text-4xl mb-3 block floating-energy-orb-delayed">🏃‍♂️</span>
+                  <h3 class="text-xl font-bold">Cinética</h3>
+                </div>
+                <span class="text-xs text-[#f7be00] font-bold tracking-wider">TOCA PARA GIRAR ↺</span>
+              </div>
+              <div class="flip-card-back bg-white border-2 border-[#db6015] p-6 flex flex-col justify-center items-center shadow-lg text-center">
+                <h3 class="text-lg font-bold text-[#db6015] mb-2">Energía Cinética</h3>
+                <p class="text-sm text-slate-600">Es la energía que poseen los cuerpos <strong>en movimiento</strong>. Por ejemplo, una pelota rodando o el viento soplando.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card h-64 w-full cursor-pointer" onclick="toggleFlip(this)">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-[#f7be00] to-[#ffd036] text-[#244b5a] p-6 flex flex-col justify-between items-center shadow-lg border border-yellow-300">
+                <div class="mt-8 text-center">
+                  <span class="text-4xl mb-3 block floating-energy-orb">🔋</span>
+                  <h3 class="text-xl font-bold">Potencial</h3>
+                </div>
+                <span class="text-xs text-[#db6015] font-bold tracking-wider">TOCA PARA GIRAR ↺</span>
+              </div>
+              <div class="flip-card-back bg-white border-2 border-[#f7be00] p-6 flex flex-col justify-center items-center shadow-lg text-center">
+                <h3 class="text-lg font-bold text-[#f7be00] mb-2">Energía Potencial</h3>
+                <p class="text-sm text-slate-600">Es la energía <strong>almacenada</strong> lista para usarse. Depende de la posición (como una roca a punto de caer) o de su composición (como una batería).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 5: Contenido Principal - ¿De dónde viene y a dónde va? -->
+      <section id="slide-5" class="slide flex-col w-full max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center w-full">
+          <div>
+            <span class="text-xs font-extrabold text-[#db6015] uppercase tracking-wider">Ley de Conservación</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mt-1 mb-4">"La energía no se crea ni se destruye..."</h2>
+            <div class="space-y-4 text-sm text-slate-600">
+              <p>¡Solo se transforma! Este es uno de los descubrimientos más importantes de la física moderna. Toda la energía del universo simplemente cambia de forma continuamente.</p>
+              <div class="bg-[#f0f8ff] p-4 rounded-xl border-l-4 border-[#db6015]">
+                <strong class="text-[#244b5a] block mb-1">Ecuación de Einstein:</strong>
+                La relación fundamental entre masa y energía está definida por la fórmula: 
+                <span class="block text-center font-bold text-lg text-[#db6015] mt-1">$E = m c^2$</span>
+              </div>
+              <p>Donde $E$ es energía, $m$ es masa y $c$ es la velocidad de la luz. ¡Toda materia contiene energía pura!</p>
+            </div>
+          </div>
+          <!-- Visual interactivo de transformación -->
+          <div class="bg-[#244b5a] text-white p-6 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden" style="min-height: 280px;">
+            <div class="absolute -right-12 -top-12 w-32 h-32 rounded-full bg-[#db6015]/20 floating-energy-orb"></div>
+            <div>
+              <span class="text-xs font-bold text-[#f7be00] uppercase tracking-wider block mb-2">Ejemplo de Transformación</span>
+              <h3 class="text-xl font-bold mb-3">La Bicicleta de Noche</h3>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">Al pedalear, conviertes la energía química de tus alimentos en energía cinética (movimiento), y la dínamo de la rueda la convierte en energía eléctrica para encender el foco (luz).</p>
+            </div>
+            
+            <!-- Simulador de flujo paso a paso simple -->
+            <div class="flex items-center justify-around bg-slate-800/80 p-3 rounded-2xl border border-slate-700/50">
+              <div class="text-center">
+                <span class="text-xl">🍎</span>
+                <span class="block text-[10px] text-slate-400 mt-1">Química</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-[#f7be00] animate-pulse"></i>
+              <div class="text-center">
+                <span class="text-xl">🚴</span>
+                <span class="block text-[10px] text-slate-400 mt-1">Cinética</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-[#f7be00] animate-pulse"></i>
+              <div class="text-center">
+                <span class="text-xl">💡</span>
+                <span class="block text-[10px] text-slate-400 mt-1">Lumínica</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 6: Contenido Principal - Tipos de Energía -->
+      <section id="slide-6" class="slide flex-col w-full max-w-4xl">
+        <div class="text-center mb-6">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a]">Tipos de Energía en Acción</h2>
+          <p class="text-slate-500 text-xs md:text-sm">Explora las distintas formas en que se manifiesta la energía</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+          <!-- Tipo 1 -->
+          <div class="bg-white border-2 border-slate-100 p-4 rounded-2xl text-center hover:border-[#db6015] transition-all group shadow-sm">
+            <span class="text-3xl mb-2 block group-hover:scale-110 transition-transform">💡</span>
+            <h4 class="font-bold text-[#244b5a] text-sm">Energía Lumínica</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Luz solar, bombillas o pantallas de dispositivos.</p>
+          </div>
+          <!-- Tipo 2 -->
+          <div class="bg-white border-2 border-slate-100 p-4 rounded-2xl text-center hover:border-[#f7be00] transition-all group shadow-sm">
+            <span class="text-3xl mb-2 block group-hover:scale-110 transition-transform">🔥</span>
+            <h4 class="font-bold text-[#244b5a] text-sm">Energía Térmica</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Calor que emite un radiador o fuego al cocinar.</p>
+          </div>
+          <!-- Tipo 3 -->
+          <div class="bg-white border-2 border-slate-100 p-4 rounded-2xl text-center hover:border-[#993921] transition-all group shadow-sm">
+            <span class="text-3xl mb-2 block group-hover:scale-110 transition-transform">⚡</span>
+            <h4 class="font-bold text-[#244b5a] text-sm">Energía Eléctrica</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Electrones en movimiento por cables eléctricos.</p>
+          </div>
+          <!-- Tipo 4 -->
+          <div class="bg-white border-2 border-slate-100 p-4 rounded-2xl text-center hover:border-blue-400 transition-all group shadow-sm">
+            <span class="text-3xl mb-2 block group-hover:scale-110 transition-transform">🧪</span>
+            <h4 class="font-bold text-[#244b5a] text-sm">Energía Química</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Almacenada en alimentos, pilas o combustibles.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-[#f0f8ff] p-4 rounded-2xl border border-blue-100 text-center text-xs md:text-sm text-slate-600 max-w-2xl mx-auto">
+          💡 <strong>¡Súper Dato Escolaris!</strong> Cuando usas tu voz, la energía cinética de tus cuerdas vocales vibra el aire creando <strong class="text-[#db6015]">energía sonora</strong>.
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 7: Exploración Visual 3D Real (Three.js Energy Generator Simulator) -->
+      <section id="slide-7" class="slide flex-col w-full max-w-4xl">
+        <div class="text-center mb-4">
+          <span class="bg-[#db6015] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Laboratorio 3D Interactivo</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mt-1">Simulador de Energía Renovables</h2>
+          <p class="text-slate-500 text-xs md:text-sm">Interactúa con el modelo 3D: gira con el mouse/toque y cambia la potencia para alimentar la casa</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full items-stretch">
+          <!-- Canvas 3D -->
+          <div class="md:col-span-2 bg-[#244b5a] rounded-3xl relative overflow-hidden flex items-center justify-center border-4 border-[#244b5a] shadow-inner" style="min-height: 280px; height: 320px;">
+            <!-- El contenedor canvas donde Three.js dibujará -->
+            <div id="three-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+            <!-- Indicador táctil flotante -->
+            <div class="absolute bottom-3 left-3 bg-slate-900/80 text-white text-[10px] py-1 px-2.5 rounded-full flex items-center gap-1.5 pointer-events-none">
+              <i data-lucide="rotate-3d" class="w-3.5 h-3.5 text-[#f7be00]"></i>
+              <span>Gira en 3D para ver todos los ángulos</span>
+            </div>
+            <!-- Estado en tiempo real del generador -->
+            <div class="absolute top-3 right-3 bg-slate-900/80 p-2.5 rounded-2xl border border-slate-700 pointer-events-none">
+              <span class="text-[9px] uppercase font-bold text-[#f7be00] block">Producción</span>
+              <span id="power-output-text" class="text-sm font-black text-white">0% (Apagado)</span>
+            </div>
+          </div>
+
+          <!-- Controles de Laboratorio -->
+          <div class="bg-[#f0f8ff] p-5 rounded-3xl border border-blue-100 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-[#244b5a] text-sm md:text-base border-b border-blue-200 pb-2 mb-4 flex items-center gap-1.5">
+                <i data-lucide="sliders" class="w-4 h-4 text-[#db6015]"></i> Panel de Control
+              </h3>
+              
+              <!-- Control Viento -->
+              <div class="mb-5">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-slate-600">Fuerza del Viento 🌬️</span>
+                  <span id="wind-speed-val" class="text-xs font-bold text-[#db6015]">Baja</span>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="setWindPower(0.01, 'Baja')" class="flex-1 py-1 text-xs font-bold bg-[#244b5a] text-white rounded-lg active:scale-95 transition-transform hover:bg-[#db6015]">Mín</button>
+                  <button onclick="setWindPower(0.05, 'Media')" class="flex-1 py-1 text-xs font-bold bg-[#244b5a] text-white rounded-lg active:scale-95 transition-transform hover:bg-[#db6015]">Med</button>
+                  <button onclick="setWindPower(0.15, 'Súper')" class="flex-1 py-1 text-xs font-bold bg-[#f7be00] text-[#244b5a] rounded-lg active:scale-95 transition-transform hover:bg-[#db6015] hover:text-white">Max 🔥</button>
+                </div>
+              </div>
+
+              <!-- Control Sol -->
+              <div class="mb-5">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-slate-600">Intensidad Solar ☀️</span>
+                  <span id="sun-power-val" class="text-xs font-bold text-[#f7be00]">Media</span>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="setSunPower(0x222255, 'Noche')" class="flex-1 py-1 text-xs font-bold bg-[#244b5a] text-white rounded-lg active:scale-95 transition-transform">Noche</button>
+                  <button onclick="setSunPower(0xaaaa55, 'Tarde')" class="flex-1 py-1 text-xs font-bold bg-[#244b5a] text-white rounded-lg active:scale-95 transition-transform">Tarde</button>
+                  <button onclick="setSunPower(0xffffff, 'Día')" class="flex-1 py-1 text-xs font-bold bg-[#f7be00] text-[#244b5a] rounded-lg active:scale-95 transition-transform">Día ☀️</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-blue-50 text-center">
+              <span class="text-[10px] text-slate-500 block">Explicación</span>
+              <p class="text-[11px] text-slate-700 font-medium">El molino convierte <strong class="text-[#db6015]">energía cinética</strong> y los paneles la <strong class="text-[#f7be00]">lumínica</strong> en electricidad que viaja al hogar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 8: Actividad de Comprensión (Retroalimentación pedagógica) -->
+      <section id="slide-8" class="slide flex-col w-full max-w-3xl">
+        <div class="text-center mb-6">
+          <span class="bg-[#db6015] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">¡A ver qué sabes!</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mt-1">Actividad de Comprensión</h2>
+          <p class="text-slate-500 text-xs md:text-sm">Analiza la pregunta y selecciona la respuesta correcta. ¡Tienes intentos infinitos!</p>
+        </div>
+
+        <div class="bg-[#f0f8ff] p-5 rounded-3xl border border-blue-100 w-full">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-3xl">💡</span>
+            <h3 class="font-bold text-[#244b5a] text-base md:text-lg">Cuando enciendes una bombilla de tu habitación, ¿qué transformación de energía principal ocurre?</h3>
+          </div>
+
+          <div class="space-y-3 w-full">
+            <!-- Opción A -->
+            <button onclick="checkQuestion1('A')" class="w-full text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#db6015] active:scale-95 transition-all flex items-center justify-between group">
+              <span class="text-sm font-semibold text-slate-700 group-hover:text-[#244b5a]">A) Energía eléctrica se transforma en lumínica y térmica (calor).</span>
+              <i data-lucide="circle-dot" class="w-5 h-5 text-slate-300 group-hover:text-[#db6015]"></i>
+            </button>
+            <!-- Opción B -->
+            <button onclick="checkQuestion1('B')" class="w-full text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#db6015] active:scale-95 transition-all flex items-center justify-between group">
+              <span class="text-sm font-semibold text-slate-700 group-hover:text-[#244b5a]">B) Energía cinética se transforma en energía química.</span>
+              <i data-lucide="circle-dot" class="w-5 h-5 text-slate-300 group-hover:text-[#db6015]"></i>
+            </button>
+            <!-- Opción C -->
+            <button onclick="checkQuestion1('C')" class="w-full text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-[#db6015] active:scale-95 transition-all flex items-center justify-between group">
+              <span class="text-sm font-semibold text-slate-700 group-hover:text-[#244b5a]">C) Energía nuclear se transforma en sonora.</span>
+              <i data-lucide="circle-dot" class="w-5 h-5 text-slate-300 group-hover:text-[#db6015]"></i>
+            </button>
+          </div>
+
+          <!-- Cuadro de retroalimentación interactiva -->
+          <div id="feedback-q1" class="hidden mt-4 p-4 rounded-2xl flex items-center gap-3 text-sm font-semibold animate-pulse">
+            <span id="feedback-icon-q1" class="text-2xl"></span>
+            <p id="feedback-text-q1"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 9: Juego Educativo (Secuenciación Táctil - Flujo de Energía) -->
+      <section id="slide-9" class="slide flex-col w-full max-w-3xl">
+        <div class="text-center mb-6">
+          <span class="bg-[#f7be00] text-[#244b5a] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Mini-Juego Didáctico</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mt-1">El Camino de la Luz 🔌</h2>
+          <p class="text-slate-500 text-xs md:text-sm">Ordena los pasos haciendo clic sobre ellos del 1 al 3 para llevar energía desde la naturaleza al hogar.</p>
+        </div>
+
+        <div class="w-full space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="steps-container">
+            <!-- Paso A -->
+            <button onclick="selectStep('A', this)" class="bg-white border-2 border-slate-100 p-5 rounded-2xl text-center shadow-sm hover:border-[#db6015] active:scale-95 transition-all flex flex-col items-center justify-between">
+              <span class="text-3xl mb-2">🌞</span>
+              <p class="text-xs font-bold text-[#244b5a]">El Sol brilla liberando energía lumínica al ambiente.</p>
+              <span class="step-num mt-3 bg-slate-100 text-slate-500 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black">-</span>
+            </button>
+            <!-- Paso B -->
+            <button onclick="selectStep('B', this)" class="bg-white border-2 border-slate-100 p-5 rounded-2xl text-center shadow-sm hover:border-[#db6015] active:scale-95 transition-all flex flex-col items-center justify-between">
+              <span class="text-3xl mb-2">🔌</span>
+              <p class="text-xs font-bold text-[#244b5a]">La corriente viaja por cables hasta la bombilla del aula.</p>
+              <span class="step-num mt-3 bg-slate-100 text-slate-500 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black">-</span>
+            </button>
+            <!-- Paso C -->
+            <button onclick="selectStep('C', this)" class="bg-white border-2 border-slate-100 p-5 rounded-2xl text-center shadow-sm hover:border-[#db6015] active:scale-95 transition-all flex flex-col items-center justify-between">
+              <span class="text-3xl mb-2">🔋</span>
+              <p class="text-xs font-bold text-[#244b5a]">Los paneles solares absorben el rayo de luz y crean electricidad.</p>
+              <span class="step-num mt-3 bg-slate-100 text-slate-500 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black">-</span>
+            </button>
+          </div>
+
+          <div class="flex justify-center gap-3">
+            <button onclick="checkGameSequence()" class="bg-[#db6015] hover:bg-[#244b5a] text-white px-6 py-2.5 rounded-full text-sm font-black active:scale-95 transition-transform flex items-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4"></i> Verificar Camino
+            </button>
+            <button onclick="resetGameSequence()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-2.5 rounded-full text-sm font-bold active:scale-95 transition-transform">
+              Reiniciar
+            </button>
+          </div>
+
+          <!-- Retroalimentación del juego -->
+          <div id="game-feedback" class="hidden p-4 rounded-2xl text-center text-sm font-bold animate-bounce"></div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 10: Aplicación Práctica (Situación Cotidiana) -->
+      <section id="slide-10" class="slide flex-col w-full max-w-3xl">
+        <div class="text-center mb-6">
+          <span class="bg-[#db6015] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Física en tu vida diaria</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mt-1">El Viaje en Montaña Rusa 🎢</h2>
+          <p class="text-slate-500 text-xs md:text-sm">Analiza el vagón en las dos posiciones clave de la vía. Haz clic en cada una para ver cómo actúa la física.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full items-stretch">
+          <!-- Posición Alta -->
+          <button onclick="revealAppPractice(1)" class="bg-white border-2 border-slate-100 p-6 rounded-3xl shadow-sm text-left hover:border-[#db6015] active:scale-95 transition-all group flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-3xl">⛰️</span>
+                <span class="text-xs bg-[#f7be00] text-[#244b5a] px-2.5 py-1 rounded-full font-black">Posición A: Cima</span>
+              </div>
+              <h3 class="font-bold text-[#244b5a] text-base mb-2 group-hover:text-[#db6015]">El vagón está detenido en el punto más alto</h3>
+              <p class="text-xs text-slate-500">¿Qué energía tiene guardada aquí antes de lanzarse a toda velocidad?</p>
+            </div>
+            <div id="app-feedback-1" class="hidden mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#db6015]">
+              🎯 ¡Correcto! Al estar a gran altura, posee la máxima <strong class="text-[#244b5a]">Energía Potencial Gravitatoria</strong>, lista para transformarse al caer.
+            </div>
+          </button>
+
+          <!-- Posición Baja -->
+          <button onclick="revealAppPractice(2)" class="bg-white border-2 border-slate-100 p-6 rounded-3xl shadow-sm text-left hover:border-[#db6015] active:scale-95 transition-all group flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-3xl">⚡</span>
+                <span class="text-xs bg-[#db6015] text-white px-2.5 py-1 rounded-full font-black">Posición B: Descenso</span>
+              </div>
+              <h3 class="font-bold text-[#244b5a] text-base mb-2 group-hover:text-[#db6015]">El vagón baja a toda velocidad</h3>
+              <p class="text-xs text-slate-500">¿En qué se convirtió la energía que estaba almacenada arriba?</p>
+            </div>
+            <div id="app-feedback-2" class="hidden mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#244b5a]">
+              🎯 ¡Correcto! Se ha convertido en <strong class="text-[#db6015]">Energía Cinética</strong> (movimiento). ¡Mientras más baja, más rápido viaja!
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 11: Repaso Final (Prueba Interactiva con Reintento) -->
+      <section id="slide-11" class="slide flex-col w-full max-w-3xl">
+        <div class="text-center mb-6">
+          <span class="bg-[#244b5a] text-[#f7be00] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Evaluación Formativa</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mt-1">Examen Rápido de Energía 📝</h2>
+          <p class="text-slate-500 text-xs md:text-sm">Pon a prueba tu cerebro científico. Responde la mini prueba para obtener tu certificación final.</p>
+        </div>
+
+        <div class="bg-gradient-to-b from-white to-[#f0f8ff] p-6 rounded-3xl shadow-md border border-blue-50 w-full">
+          <!-- Preguntas Dinámicas -->
+          <div id="quiz-question-container">
+            <span id="quiz-num" class="text-xs font-bold text-[#db6015] uppercase tracking-wider">Pregunta 1 de 3</span>
+            <h3 id="quiz-title" class="font-bold text-[#244b5a] text-base md:text-lg mt-1 mb-4">¿Cuál de estos recursos representa una fuente de energía renovable e inagotable?</h3>
+            
+            <div class="space-y-2" id="quiz-options">
+              <!-- Cargado por JS -->
+            </div>
+          </div>
+
+          <!-- Feedback de la pregunta actual -->
+          <div id="quiz-feedback" class="hidden mt-4 p-3 rounded-xl text-center text-xs font-bold"></div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 12: Metacognición (Reflexión) -->
+      <section id="slide-12" class="slide flex-col w-full max-w-3xl text-center">
+        <div class="inline-block bg-[#f0f8ff] p-3 rounded-2xl text-[#db6015] mb-2 shadow-sm">
+          <i data-lucide="brain-circuit" class="w-8 h-8 floating-energy-orb"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#244b5a] mb-2">Metacognición: Mi bitácora</h2>
+        <p class="text-slate-500 text-xs md:text-sm mb-6">Reflexiona sobre tu aprendizaje científico del día. Haz clic en cada pensamiento.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+          <!-- Reflexión 1 -->
+          <button onclick="revealMetacognition(1)" class="bg-white border border-slate-150 p-5 rounded-2xl text-left hover:border-[#db6015] active:scale-95 transition-all">
+            <h4 class="font-bold text-[#244b5a] text-sm">🧠 ¿Qué fue lo más sorprendente?</h4>
+            <p id="meta-text-1" class="hidden mt-3 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+              Aprender que todo tipo de energía que uso en el día simplemente se transforma de una a otra. ¡Incluso el sonido de mi voz es energía en movimiento!
+            </p>
+          </button>
+          <!-- Reflexión 2 -->
+          <button onclick="revealMetacognition(2)" class="bg-white border border-slate-150 p-5 rounded-2xl text-left hover:border-[#db6015] active:scale-95 transition-all">
+            <h4 class="font-bold text-[#244b5a] text-sm">💡 ¿Cómo puedo ahorrar energía?</h4>
+            <p id="meta-text-2" class="hidden mt-3 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+              Apagando los dispositivos que no uso y aprovechando al máximo la luz del sol durante el día. ¡Cuidar el planeta es tarea de todos!
+            </p>
+          </button>
+          <!-- Reflexión 3 -->
+          <button onclick="revealMetacognition(3)" class="bg-white border border-slate-150 p-5 rounded-2xl text-left hover:border-[#db6015] active:scale-95 transition-all">
+            <h4 class="font-bold text-[#244b5a] text-sm">🎯 ¿Por qué es útil conocer esto?</h4>
+            <p id="meta-text-3" class="hidden mt-3 text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+              Me permite comprender el funcionamiento de las máquinas, electrodomésticos y de la naturaleza, pensando como un científico moderno.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 13: Cierre y Sello de Logro -->
+      <section id="slide-13" class="slide flex-col items-center justify-center text-center w-full max-w-2xl">
+        <div class="relative w-36 h-36 mb-6 flex items-center justify-center cursor-pointer" onclick="celebrateAchievement()">
+          <div class="absolute w-36 h-36 rounded-full bg-gradient-to-tr from-[#f7be00] to-[#db6015] opacity-20 animate-spin" style="animation-duration: 8s;"></div>
+          <!-- Medalla Virtual Escolaris -->
+          <div class="absolute w-28 h-28 bg-[#f7be00] rounded-full flex items-center justify-center shadow-lg border-4 border-white floating-energy-orb text-[#244b5a]">
+            <i data-lucide="award" class="w-16 h-16 animate-bounce"></i>
+          </div>
+        </div>
+
+        <span class="bg-[#db6015] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">¡Súper Científico!</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-[#244b5a] mb-2">¡Felicidades, has terminado!</h2>
+        <p class="text-slate-600 max-w-md text-sm md:text-base mb-6">
+          Has completado con éxito la lección interactiva de <strong>La Energía</strong>. ¡Sigue investigando el asombroso funcionamiento del universo!
+        </p>
+
+        <!-- Efecto Confeti Visual simple al dar click -->
+        <button onclick="celebrateAchievement()" class="bg-[#244b5a] text-[#f7be00] hover:bg-[#db6015] hover:text-white px-6 py-2.5 rounded-full font-black text-sm active:scale-95 transition-all">
+          🏆 Reclamar Insignia Escolaris
+        </button>
+
+        <div id="celebration-msg" class="hidden text-sm font-bold text-[#db6015] mt-4 animate-pulse">
+          ✨ ¡Insignia guardada! Has ganado un sello en tu bitácora virtual del Colegio Escolaris. ✨
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Barra de Navegación del Libro (Flechas Laterales Únicamente) -->
+    <div class="absolute inset-y-0 left-0 flex items-center justify-start p-2 pointer-events-none z-20">
+      <button id="prev-btn" onclick="prevSlide()" class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/90 shadow-lg border border-slate-100 flex items-center justify-center text-[#244b5a] hover:text-[#db6015] active:scale-90 transition-all pointer-events-auto disabled:opacity-0 disabled:pointer-events-none">
+        <i data-lucide="arrow-left" class="w-8 h-8 md:w-10 md:h-10"></i>
+      </button>
+    </div>
+
+    <div class="absolute inset-y-0 right-0 flex items-center justify-end p-2 pointer-events-none z-20">
+      <button id="next-btn" onclick="nextSlide()" class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/90 shadow-lg border border-slate-100 flex items-center justify-center text-[#244b5a] hover:text-[#db6015] active:scale-90 transition-all pointer-events-auto disabled:opacity-0 disabled:pointer-events-none">
+        <i data-lucide="arrow-right" class="w-8 h-8 md:w-10 md:h-10"></i>
+      </button>
+    </div>
+
+    <!-- Barra de progreso discreta en el pie de página -->
+    <footer class="w-full bg-slate-50 px-6 py-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500 z-10">
+      <span>Colegio Escolaris • Contenido Curricular 100% Verificado</span>
+      <div class="flex items-center gap-1.5" id="progress-dots">
+        <!-- Generado dinámicamente -->
+      </div>
+      <span id="slide-index-text">Pág 1 / 13</span>
+    </footer>
+  </div>
+
+  <script>
+    // Configuración global del flujo de diapositivas
+    let currentSlideIndex = 1;
+    const totalSlides = 13;
+
+    // Inicializador de Lucide Icons
+    lucide.createIcons();
+
+    // Actualizar estado de navegación
+    function updateNavigation() {
+      // Ocultar / Mostrar flechas
+      document.getElementById('prev-btn').disabled = (currentSlideIndex === 1);
+      document.getElementById('next-btn').disabled = (currentSlideIndex === totalSlides);
+
+      // Desactivar y activar diapositivas
+      document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+      });
+      document.getElementById(`slide-${currentSlideIndex}`).classList.add('active');
+
+      // Actualizar texto del pie de página
+      document.getElementById('slide-index-text').innerText = `Pág ${currentSlideIndex} / ${totalSlides}`;
+
+      // Actualizar puntos de progreso
+      updateProgressDots();
+
+      // Inicializar el render de Three.js sólo cuando entramos a la diapositiva 7
+      if (currentSlideIndex === 7) {
+        setTimeout(init3D, 100);
+      }
+    }
+
+    // Funciones de navegación
+    function nextSlide() {
+      if (currentSlideIndex < totalSlides) {
+        currentSlideIndex++;
+        updateNavigation();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 1) {
+        currentSlideIndex--;
+        updateNavigation();
+      }
+    }
+
+    // Crear puntos de progreso
+    function createProgressDots() {
+      const container = document.getElementById('progress-dots');
+      container.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === currentSlideIndex ? 'bg-[#db6015] w-4' : 'bg-slate-300'}`;
+        container.appendChild(dot);
+      }
+    }
+
+    function updateProgressDots() {
+      const dots = document.getElementById('progress-dots').children;
+      for (let i = 0; i < dots.length; i++) {
+        if (i + 1 === currentSlideIndex) {
+          dots[i].className = 'w-4 h-2 rounded-full bg-[#db6015] transition-all duration-300';
+        } else {
+          dots[i].className = 'w-2 h-2 rounded-full bg-slate-300 transition-all duration-300';
+        }
+      }
+    }
+
+    // --- DIAPOSITIVA 3: Activación de conocimientos ---
+    function revealPriorKnowledge(id) {
+      const answerElement = document.getElementById(`prior-ans-${id}`);
+      answerElement.classList.toggle('hidden');
+    }
+
+    // --- DIAPOSITIVA 4: Girar Tarjeta en 3D ---
+    function toggleFlip(cardElement) {
+      cardElement.classList.toggle('flipped');
+    }
+
+    // --- DIAPOSITIVA 8: Actividad de Comprensión (Bombilla) ---
+    function checkQuestion1(option) {
+      const feedback = document.getElementById('feedback-q1');
+      const text = document.getElementById('feedback-text-q1');
+      const icon = document.getElementById('feedback-icon-q1');
+      feedback.classList.remove('hidden');
+
+      if (option === 'A') {
+        feedback.className = "mt-4 p-4 rounded-2xl flex items-center gap-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800";
+        icon.innerText = "🎉";
+        text.innerHTML = "¡Excelente respuesta! La bombilla aprovecha la <strong>energía eléctrica</strong> para que los filamentos brillen, produciendo luz (energía lumínica) y también calor (energía térmica) al calentarse.";
+      } else {
+        feedback.className = "mt-4 p-4 rounded-2xl flex items-center gap-3 text-sm font-semibold bg-rose-50 border border-rose-200 text-[#993921]";
+        icon.innerText = "❌";
+        text.innerHTML = "Eso no es correcto. Recuerda que una bombilla se conecta a la electricidad para encenderse. ¡Inténtalo de nuevo!";
+      }
+    }
+
+    // --- DIAPOSITIVA 9: Juego Educativo de Ordenar Pasos ---
+    let chosenSequence = [];
+    function selectStep(step, btn) {
+      if (chosenSequence.includes(step)) {
+        // Remover si ya está seleccionado
+        chosenSequence = chosenSequence.filter(item => item !== step);
+        btn.querySelector('.step-num').innerText = '-';
+        btn.querySelector('.step-num').classList.remove('bg-[#db6015]', 'text-white');
+        btn.querySelector('.step-num').classList.add('bg-slate-100', 'text-slate-500');
+      } else {
+        if (chosenSequence.length < 3) {
+          chosenSequence.push(step);
+          const num = chosenSequence.length;
+          btn.querySelector('.step-num').innerText = num;
+          btn.querySelector('.step-num').classList.remove('bg-slate-100', 'text-slate-500');
+          btn.querySelector('.step-num').classList.add('bg-[#db6015]', 'text-white');
+        }
+      }
+    }
+
+    function checkGameSequence() {
+      const feedback = document.getElementById('game-feedback');
+      feedback.classList.remove('hidden');
+
+      // Secuencia correcta es: A (Sol brilla) -> C (Panel solar absorbe) -> B (Viaja por cables)
+      const correctSequence = ['A', 'C', 'B'];
+      const isCorrect = chosenSequence.length === 3 && chosenSequence.every((val, index) => val === correctSequence[index]);
+
+      if (isCorrect) {
+        feedback.className = "p-4 rounded-2xl text-center text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 animate-bounce";
+        feedback.innerHTML = "🏆 ¡Felicidades! Lograste encender la ciudad escolar. El camino de la energía es perfecto: Luz solar ➡️ Panel Solar ➡️ Energía Eléctrica.";
+      } else {
+        feedback.className = "p-4 rounded-2xl text-center text-sm font-bold bg-rose-50 text-[#993921] border border-rose-200";
+        feedback.innerHTML = "❌ ¡Oh, hubo un cortocircuito! Los electrones se perdieron en el camino. Haz clic en 'Reiniciar' e intenta de nuevo el orden lógico.";
+      }
+    }
+
+    function resetGameSequence() {
+      chosenSequence = [];
+      document.getElementById('game-feedback').classList.add('hidden');
+      const buttons = document.querySelectorAll('#steps-container button');
+      buttons.forEach(btn => {
+        btn.querySelector('.step-num').innerText = '-';
+        btn.querySelector('.step-num').className = "step-num mt-3 bg-slate-100 text-slate-500 w-8 h-8 rounded-full flex items-center justify-center text-sm font-black";
+      });
+    }
+
+    // --- DIAPOSITIVA 10: Aplicación Práctica ---
+    function revealAppPractice(id) {
+      document.getElementById(`app-feedback-${id}`).classList.remove('hidden');
+    }
+
+    // --- DIAPOSITIVA 11: Repaso Final (Prueba Interactiva con Reintento) ---
+    const quizData = [
+      {
+        question: "¿Cuál de estos recursos representa una fuente de energía renovable e inagotable?",
+        options: [
+          { text: "A) El carbón y el petróleo de las minas", isCorrect: false },
+          { text: "B) El viento y la radiación de la luz solar", isCorrect: true },
+          { text: "C) Las baterías de litio desechables", isCorrect: false }
+        ],
+        explanation: "¡Exacto! El viento (energía eólica) y el sol (energía solar) son fuentes renovables limpias que nunca se agotan."
+      },
+      {
+        question: "La famosa ley de conservación establece que la energía...",
+        options: [
+          { text: "A) Se destruye cuando apagamos un interruptor", isCorrect: false },
+          { text: "B) Se crea de la nada cuando frotamos las manos", isCorrect: false },
+          { text: "C) No se crea ni se destruye, solo se transforma", isCorrect: true }
+        ],
+        explanation: "¡Brillante! La energía se mantiene constante en el universo, cambiando siempre de forma."
+      },
+      {
+        question: "¿Qué tipo de energía posee una manzana que está lista para comerse?",
+        options: [
+          { text: "A) Energía cinética de alta intensidad", isCorrect: false },
+          { text: "B) Energía química almacenada en sus nutrientes", isCorrect: true },
+          { text: "C) Energía eléctrica circulando por su cáscara", isCorrect: false }
+        ],
+        explanation: "¡Correcto! Los alimentos guardan energía en forma química que nuestro metabolismo libera para movernos."
+      }
+    ];
+
+    let currentQuizIndex = 0;
+
+    function renderQuizQuestion() {
+      const quiz = quizData[currentQuizIndex];
+      document.getElementById('quiz-num').innerText = `Pregunta ${currentQuizIndex + 1} de 3`;
+      document.getElementById('quiz-title').innerText = quiz.question;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      quiz.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#db6015] active:scale-95 transition-all text-sm font-semibold text-slate-700 flex justify-between items-center";
+        btn.innerHTML = `<span>${opt.text}</span> <i data-lucide="circle-dot" class="w-4 h-4 text-slate-300"></i>`;
+        btn.onclick = () => answerQuiz(opt.isCorrect, quiz.explanation);
+        optionsContainer.appendChild(btn);
+      });
+      lucide.createIcons();
+      document.getElementById('quiz-feedback').classList.add('hidden');
+    }
+
+    function answerQuiz(isCorrect, explanation) {
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        feedback.className = "mt-4 p-3 rounded-xl text-center text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 animate-pulse";
+        feedback.innerHTML = `🎉 ¡Correcto! ${explanation}`;
+        
+        // Esperar y pasar a la siguiente pregunta o reiniciar
+        setTimeout(() => {
+          if (currentQuizIndex < quizData.length - 1) {
+            currentQuizIndex++;
+            renderQuizQuestion();
+          } else {
+            feedback.innerHTML = "🏆 ¡Increíble! Lograste completar todo el examen formativo de forma perfecta. ¡Avanza a la reflexión!";
+          }
+        }, 3500);
+      } else {
+        feedback.className = "mt-4 p-3 rounded-xl text-center text-xs font-bold bg-rose-50 text-[#993921] border border-rose-200";
+        feedback.innerHTML = "❌ ¡Cerca pero no! Revisa tu teoría y vuelve a intentar la pregunta actual.";
+      }
+    }
+
+    // --- DIAPOSITIVA 12: Metacognición ---
+    function revealMetacognition(id) {
+      document.getElementById(`meta-text-${id}`).classList.toggle('hidden');
+    }
+
+    // --- DIAPOSITIVA 13: Cierre y Confeti ---
+    function celebrateAchievement() {
+      const msg = document.getElementById('celebration-msg');
+      msg.classList.remove('hidden');
+      msg.classList.add('animate-bounce');
+    }
+
+
+    // ==========================================
+    // --- INTEGRACIÓN Y LÓGICA DE THREE.JS ---
+    // ==========================================
+    let scene, camera, renderer;
+    let windmillBlades;
+    let particles = [];
+    let is3DInitialized = false;
+
+    // Configuración inicial de velocidades del modelo
+    let rotationSpeed = 0.01;
+    let skyColor = 0x244b5a;
+
+    function init3D() {
+      if (is3DInitialized) return; // Evitar inicializaciones repetidas
+      
+      const container = document.getElementById('three-container');
+      if (!container) return;
+
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      // Crear Escena y Cámara
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(skyColor);
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      camera.position.set(0, 3, 10);
+      camera.lookAt(0, 1.5, 0);
+
+      // Crear Renderizador
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(width, height);
+      container.appendChild(renderer.domElement);
+
+      // Iluminación
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambientLight);
+
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+      directionalLight.position.set(5, 10, 5);
+      scene.add(directionalLight);
+
+      // --- CREACIÓN DE ELEMENTOS EN 3D ---
+      
+      // 1. Terreno (Pastito verde plano)
+      const groundGeo = new THREE.CylinderGeometry(4, 4.2, 0.2, 32);
+      const groundMat = new THREE.MeshStandardMaterial({ color: 0x4caf50, roughness: 0.8 });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.position.y = -0.1;
+      scene.add(ground);
+
+      // 2. Base del Generador Eólico (Molino)
+      const towerGeo = new THREE.CylinderGeometry(0.1, 0.2, 3, 16);
+      const towerMat = new THREE.MeshStandardMaterial({ color: 0xdb6015, metalness: 0.2 });
+      const tower = new THREE.Mesh(towerGeo, towerMat);
+      tower.position.set(-1.5, 1.5, 0);
+      scene.add(tower);
+
+      // Motor del Molino
+      const cabinGeo = new THREE.BoxGeometry(0.4, 0.4, 0.6);
+      const cabinMat = new THREE.MeshStandardMaterial({ color: 0x244b5a });
+      const cabin = new THREE.Mesh(cabinGeo, cabinMat);
+      cabin.position.set(-1.5, 3, 0);
+      scene.add(cabin);
+
+      // Aspas del Molino (Hélice)
+      const bladeCenterGeo = new THREE.SphereGeometry(0.15, 8, 8);
+      const bladeCenterMat = new THREE.MeshStandardMaterial({ color: 0xf7be00 });
+      windmillBlades = new THREE.Mesh(bladeCenterGeo, bladeCenterMat);
+      windmillBlades.position.set(-1.5, 3, 0.35);
+      scene.add(windmillBlades);
+
+      // Tres aspas separadas por 120 grados
+      for (let i = 0; i < 3; i++) {
+        const bladeGeo = new THREE.BoxGeometry(0.1, 1.2, 0.02);
+        const bladeMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+        const blade = new THREE.Mesh(bladeGeo, bladeMat);
+        blade.position.y = 0.6;
+        
+        const pivot = new THREE.Group();
+        pivot.rotation.z = (i * Math.PI * 2) / 3;
+        pivot.add(blade);
+        windmillBlades.add(pivot);
+      }
+
+      // 3. Panel Solar
+      const panelStandGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.8, 8);
+      const panelStand = new THREE.Mesh(panelStandGeo, cabinMat);
+      panelStand.position.set(1.5, 0.4, 0);
+      scene.add(panelStand);
+
+      const panelGeo = new THREE.BoxGeometry(1.2, 0.8, 0.05);
+      const panelMat = new THREE.MeshStandardMaterial({ color: 0x2244aa, roughness: 0.1 });
+      const panel = new THREE.Mesh(panelGeo, panelMat);
+      panel.position.set(1.5, 0.8, 0);
+      panel.rotation.x = -Math.PI / 6; // Inclinado hacia el sol
+      scene.add(panel);
+
+      // Rejilla de celdas solares (líneas estéticas del panel)
+      const gridGeo = new THREE.BoxGeometry(1.22, 0.02, 0.06);
+      const gridMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      for (let i = -2; i <= 2; i++) {
+        const line = new THREE.Mesh(gridGeo, gridMat);
+        line.position.set(1.5, 0.8 + (i * 0.15), 0.02);
+        line.rotation.x = -Math.PI / 6;
+        scene.add(line);
+      }
+
+      // 4. La Casita de Consumo
+      const houseGeo = new THREE.BoxGeometry(1.5, 1, 1.2);
+      const houseMat = new THREE.MeshStandardMaterial({ color: 0x993921 });
+      const house = new THREE.Mesh(houseGeo, houseMat);
+      house.position.set(0, 0.5, -1);
+      scene.add(house);
+
+      // Techo de la Casita
+      const roofGeo = new THREE.ConeGeometry(1.2, 0.6, 4);
+      const roofMat = new THREE.MeshStandardMaterial({ color: 0x244b5a });
+      const roof = new THREE.Mesh(roofGeo, roofMat);
+      roof.position.set(0, 1.3, -1);
+      roof.rotation.y = Math.PI / 4;
+      scene.add(roof);
+
+      // Ventana que se iluminará
+      const windowGeo = new THREE.BoxGeometry(0.3, 0.3, 0.05);
+      windowLightMat = new THREE.MeshBasicMaterial({ color: 0xf7be00 });
+      const windowFrame = new THREE.Mesh(windowGeo, windowLightMat);
+      windowFrame.position.set(0, 0.6, -0.38);
+      scene.add(windowFrame);
+
+      // 5. Partículas de flujo de energía eléctrica (corriente que viaja)
+      createEnergyFlowParticles();
+
+      // Interacción táctil o de mouse simple para rotar la cámara
+      let isDragging = false;
+      let previousMousePosition = { x: 0, y: 0 };
+
+      container.addEventListener('mousedown', (e) => { isDragging = true; });
+      container.addEventListener('mousemove', (e) => {
+        const deltaMove = {
+          x: e.offsetX - previousMousePosition.x,
+          y: e.offsetY - previousMousePosition.y
+        };
+
+        if (isDragging) {
+          // Rotar la escena completa sobre el eje Y
+          scene.rotation.y += deltaMove.x * 0.005;
+        }
+
+        previousMousePosition = { x: e.offsetX, y: e.offsetY };
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      // Soporte para pantallas táctiles (Celulares / Tablets / iPad)
+      container.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        const touch = e.touches[0];
+        previousMousePosition = { x: touch.clientX, y: touch.clientY };
+      });
+      container.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const touch = e.touches[0];
+        const deltaMove = {
+          x: touch.clientX - previousMousePosition.x,
+          y: touch.clientY - previousMousePosition.y
+        };
+
+        scene.rotation.y += deltaMove.x * 0.008;
+        previousMousePosition = { x: touch.clientX, y: touch.clientY };
+      });
+      window.addEventListener('touchend', () => { isDragging = false; });
+
+      // Loop de Animación
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // Rotar las aspas del generador eólico
+        if (windmillBlades) {
+          windmillBlades.rotation.z += rotationSpeed;
+        }
+
+        // Animación de partículas de flujo eléctrico hacia la casa
+        animateParticles();
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+      is3DInitialized = true;
+    }
+
+    // Partículas viajando desde el generador a la casa
+    function createEnergyFlowParticles() {
+      const particleGeo = new THREE.SphereGeometry(0.06, 8, 8);
+      const particleMat = new THREE.MeshBasicMaterial({ color: 0xf7be00 });
+
+      for (let i = 0; i < 15; i++) {
+        const p = new THREE.Mesh(particleGeo, particleMat);
+        resetParticle(p);
+        scene.add(p);
+        particles.push(p);
+      }
+    }
+
+    function resetParticle(p) {
+      // Mitad de partículas del molino, mitad del panel solar
+      if (Math.random() > 0.5) {
+        p.position.set(-1.5, 3, 0); // Molino
+      } else {
+        p.position.set(1.5, 0.8, 0); // Panel
+      }
+      p.speed = 0.02 + Math.random() * 0.03;
+    }
+
+    function animateParticles() {
+      particles.forEach(p => {
+        // Mover hacia la casa en (0, 0.5, -1)
+        const targetX = 0;
+        const targetY = 0.5;
+        const targetZ = -1;
+
+        p.position.x += (targetX - p.position.x) * p.speed;
+        p.position.y += (targetY - p.position.y) * p.speed;
+        p.position.z += (targetZ - p.position.z) * p.speed;
+
+        // Si están muy cerca de la casa, reiniciar
+        const distance = p.position.distanceTo(new THREE.Vector3(targetX, targetY, targetZ));
+        if (distance < 0.2) {
+          resetParticle(p);
+        }
+      });
+    }
+
+    // --- FUNCIONES DEL PANEL DE CONTROL DEL SIMULADOR 3D ---
+    function setWindPower(speed, label) {
+      rotationSpeed = speed;
+      document.getElementById('wind-speed-val').innerText = label;
+      updatePowerOutput();
+    }
+
+    function setSunPower(color, label) {
+      skyColor = color;
+      if (scene) {
+        scene.background.setHex(color);
+      }
+      document.getElementById('sun-power-val').innerText = label;
+      updatePowerOutput();
+    }
+
+    function updatePowerOutput() {
+      const outputText = document.getElementById('power-output-text');
+      
+      let windScore = rotationSpeed > 0.1 ? 50 : (rotationSpeed > 0.02 ? 25 : 5);
+      let sunScore = skyColor === 0xffffff ? 50 : (skyColor === 0xaaaa55 ? 20 : 0);
+      let totalPower = windScore + sunScore;
+
+      if (totalPower >= 80) {
+        outputText.innerText = `${totalPower}% (Óptima ⚡)`;
+        outputText.className = "text-sm font-black text-emerald-400";
+        if (windowLightMat) windowLightMat.color.setHex(0xffffff); // Ventana brilla blanca
+      } else if (totalPower >= 25) {
+        outputText.innerText = `${totalPower}% (Media 🔋)`;
+        outputText.className = "text-sm font-black text-amber-300";
+        if (windowLightMat) windowLightMat.color.setHex(0xf7be00); // Ventana brilla amarilla
+      } else {
+        outputText.innerText = `${totalPower}% (Baja 💤)`;
+        outputText.className = "text-sm font-black text-red-400";
+        if (windowLightMat) windowLightMat.color.setHex(0x333333); // Ventana apagada
+      }
+    }
+
+
+    // Ajuste responsivo para el canvas del 3D al redimensionar la ventana
+    window.addEventListener('resize', () => {
+      if (renderer && camera) {
+        const container = document.getElementById('three-container');
+        if (container) {
+          const width = container.clientWidth;
+          const height = container.clientHeight;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height);
+        }
+      }
+    });
+
+    // Cargar Diapositiva Inicial
+    createProgressDots();
+    updateNavigation();
+    renderQuizQuestion();
+
+  </script>
+</body>
+</html>
